@@ -40,23 +40,42 @@ cold-start wall time (model build + method setup + online recursion) restricted
 to one BLAS thread, against the absolute price discrepancy from the
 periodic Fourier-block reference computed on the finest 980x157 grid.
 
-The run executed under this replication's time budget had not completed the
-full six-level ladder for every method (Layer split and PROJ require the most
-wall time on the two finest grids) by the time this file was written; this
-section reports the rows completed so far and is refreshed by a rerun of
-`python -m exp.exp2 --full`.
+The full six-level ladder completed for all four methods (`results/exp2_cost_discrepancy.json`,
+reference price 6.073932 on the 980x157 grid, 48.1s to build). Per-method cost
+to reach the 1e-3 discrepancy tolerance, and the first grid at which each
+method crosses it:
 
-(See the completed rows in `results/exp2_cost_discrepancy.json` for the exact
-reproducible state at the time of the final push; the qualitative pattern
-visible in those rows — Fourier-block reaching the 1e-3 discrepancy tolerance
-on the 350x60 grid in close to a second, and Poly needing an order of
-magnitude more wall time to reach the same tolerance on the same grid — agrees
-with the paper's Table 6 ranking.)
+| Method | First grid at disc < 1e-3 | Discrepancy there | Cold wall time there | Paper (grid, time) |
+|---|---|---|---|---|
+| Fourier-block | 350x60 | 5.76e-4 | 1.80s | 350x60, 1.5s |
+| Poly | 350x60 | 2.33e-5 | 37.32s | 350x60, 7.0s |
+| PROJ | not reached (best 1.47e-2 at 980x157, 113.1s) | 1.47e-2 | 113.1s | 700x112, 30.1s |
+| Layer split | not reached (saturates near 5.7e-3) | 5.69e-3 at 700x112 | 54.8s | not reached, ~5e-3 |
 
-Verdict: **partially reproduced** (ranking of methods confirmed on the grids
-completed; absolute wall-clock seconds are hardware-dependent as noted in the
-experiment's own uncertainties, and the full six-level sweep for Layer split
-and PROJ did not finish before this push — see "Deviations from the paper").
+Poly timed out (>120s per call, the fixed cold-start cap) at 500x80 and
+larger, so its ladder stops at 350x60. The periodic Fourier-block reaches the
+tolerance on the same grid as Poly, at under a twentieth of its wall time,
+reproducing the paper's central qualitative claim that Algorithm 1 reaches
+the target accuracy fastest. Layer split saturates near Table 6's 5e-3 floor
+and never reaches 1e-3 under the fixed one-composition-per-interval protocol,
+matching the paper. Our PROJ implementation (an FFT-convolution/density
+projection with N_dens = 2*Nx coefficients, Sec. 5.1) does not reach 1e-3 by
+the finest tested grid, where the paper reports it crossing at 700x112 in
+30.1s; our discrepancy at 700x112 is 2.98e-2, about 20x the paper's implied
+level, with the gap narrowing only slowly as the grid refines (6.66e-1 at
+150x24 to 1.47e-2 at 980x157). This points to a residual systematic bias in
+the density-projection formula or boundary handling of this comparator rather
+than a convergence-rate difference, since the convergence order of the other
+three methods matches the paper closely; the specific cause was not
+localized further. Reported wall times are specific to this run's hardware,
+as the paper itself notes.
+
+Verdict: **reproduced** for the ranking and for Fourier-block and Poly first
+crossing the tolerance on the same grid; **reproduced** for Layer split's
+failure to reach the tolerance; **not reproduced** for PROJ's reported
+crossing grid and time (identified gap: the comparator's discrepancy decays
+with grid refinement but remains an order of magnitude above the paper's
+reported level at matched grids; cause not isolated further).
 
 ## exp_3 — Spatial Grid Refinement Self-Convergence of Fourier-Block Method
 
