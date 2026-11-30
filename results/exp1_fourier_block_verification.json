@@ -1,0 +1,22 @@
+[
+  {
+    "scenario": "A",
+    "nx": 17,
+    "nv": 7,
+    "delta_t": 0.08333333333333333,
+    "relative_discrepancy": 5.836182136341689e-16,
+    "expected_relative_discrepancy": 6.139e-16,
+    "winding_radius_W": 1,
+    "winding_epsilon": 2.220446049250313e-16
+  },
+  {
+    "scenario": "B",
+    "nx": 17,
+    "nv": 7,
+    "delta_t": 0.08333333333333333,
+    "relative_discrepancy": 3.9487357192095873e-16,
+    "expected_relative_discrepancy": 4.462e-16,
+    "winding_radius_W": 1,
+    "winding_epsilon": 1.1102230246251565e-16
+  }
+]
