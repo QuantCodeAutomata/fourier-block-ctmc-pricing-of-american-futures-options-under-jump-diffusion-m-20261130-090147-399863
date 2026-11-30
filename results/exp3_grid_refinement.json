@@ -1,0 +1,151 @@
+{
+  "A": {
+    "reference_grid": [
+      1200,
+      200
+    ],
+    "reference_price": 3.046486352250069,
+    "reference_elapsed_seconds": 283.2651818780005,
+    "rows": [
+      {
+        "nx": 50,
+        "nv": 8,
+        "price": 4.318632272409993,
+        "abs_diff_from_finest": 1.2721459201599243,
+        "elapsed_seconds": 0.027338238000083948
+      },
+      {
+        "nx": 100,
+        "nv": 16,
+        "price": 3.238166417007129,
+        "abs_diff_from_finest": 0.19168006475706,
+        "elapsed_seconds": 0.055023875999722804
+      },
+      {
+        "nx": 200,
+        "nv": 32,
+        "price": 3.0655810574554017,
+        "abs_diff_from_finest": 0.01909470520533274,
+        "elapsed_seconds": 0.24109105499974248
+      },
+      {
+        "nx": 300,
+        "nv": 48,
+        "price": 3.050180066285926,
+        "abs_diff_from_finest": 0.003693714035857276,
+        "elapsed_seconds": 0.6616735019997577
+      },
+      {
+        "nx": 400,
+        "nv": 64,
+        "price": 3.047735125966841,
+        "abs_diff_from_finest": 0.0012487737167719004,
+        "elapsed_seconds": 1.5923352949994296
+      },
+      {
+        "nx": 500,
+        "nv": 80,
+        "price": 3.0478621897719322,
+        "abs_diff_from_finest": 0.0013758375218633212,
+        "elapsed_seconds": 3.940999475999888
+      },
+      {
+        "nx": 600,
+        "nv": 96,
+        "price": 3.047570470480386,
+        "abs_diff_from_finest": 0.001084118230317177,
+        "elapsed_seconds": 7.3722290060004525
+      }
+    ]
+  },
+  "B": {
+    "reference_grid": [
+      1200,
+      200
+    ],
+    "reference_price": 3.5630238135450982,
+    "reference_elapsed_seconds": 95.81629213499946,
+    "rows": [
+      {
+        "nx": 50,
+        "nv": 8,
+        "price": 4.629398858476839,
+        "abs_diff_from_finest": 1.0663750449317408,
+        "elapsed_seconds": 0.027473137000015413
+      },
+      {
+        "nx": 100,
+        "nv": 16,
+        "price": 3.853149539025681,
+        "abs_diff_from_finest": 0.2901257254805829,
+        "elapsed_seconds": 0.055553574000441586
+      },
+      {
+        "nx": 200,
+        "nv": 32,
+        "price": 3.6243648294820803,
+        "abs_diff_from_finest": 0.061341015936982046,
+        "elapsed_seconds": 0.24800763899929734
+      },
+      {
+        "nx": 300,
+        "nv": 48,
+        "price": 3.5849827345337824,
+        "abs_diff_from_finest": 0.021958920988684127,
+        "elapsed_seconds": 0.6844119500001398
+      },
+      {
+        "nx": 400,
+        "nv": 64,
+        "price": 3.5728434777402915,
+        "abs_diff_from_finest": 0.009819664195193312,
+        "elapsed_seconds": 1.697322856000028
+      },
+      {
+        "nx": 500,
+        "nv": 80,
+        "price": 3.5683437695255904,
+        "abs_diff_from_finest": 0.005319955980492175,
+        "elapsed_seconds": 3.898637471999791
+      },
+      {
+        "nx": 600,
+        "nv": 96,
+        "price": 3.5665049670227975,
+        "abs_diff_from_finest": 0.0034811534776992836,
+        "elapsed_seconds": 7.365714020999803
+      }
+    ]
+  },
+  "full_run": false,
+  "ladder_used": [
+    [
+      50,
+      8
+    ],
+    [
+      100,
+      16
+    ],
+    [
+      200,
+      32
+    ],
+    [
+      300,
+      48
+    ],
+    [
+      400,
+      64
+    ],
+    [
+      500,
+      80
+    ],
+    [
+      600,
+      96
+    ]
+  ]
+}
