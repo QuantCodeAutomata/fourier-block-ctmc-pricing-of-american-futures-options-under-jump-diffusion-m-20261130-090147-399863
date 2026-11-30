@@ -109,8 +109,8 @@ twice the paper's value while remaining at the same 1e-4 order of magnitude.
 
 Verdict: **partially reproduced** (convergence behavior and the A-vs-B ordering
 match the paper; the exact coarse-grid prices differ by a few percent and the
-identified cause was not isolated further within this replication's time
-budget).
+identified cause was not isolated further within the time available for this
+replication).
 
 ## exp_4 — Exercise-Mesh Refinement Study of Fourier-Block and Layer Split
 

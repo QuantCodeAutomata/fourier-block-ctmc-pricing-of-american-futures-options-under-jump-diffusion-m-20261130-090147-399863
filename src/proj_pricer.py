@@ -9,7 +9,7 @@ does not discretize the price generator with the CTMC price stencil."
 The paper cites Kirkby [22] and Kirkby-Nguyen-Cui [23] for the PROJ
 architecture itself (CTMC finite-state volatility + Fourier/density-projection
 continuation); it does not restate PROJ's internal projection-kernel formula
-in the retrieved text. This module is our interpretation of that
+in the text consulted for this replication. This module is our interpretation of that
 architecture: at each variance regime the continuous Levy characteristic
 exponent of the transformed-price SDE (diffusion + compensated Kou jumps)
 replaces the discretized CTMC price generator used by Algorithm 1, the
