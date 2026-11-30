@@ -1,0 +1,13 @@
+{
+  "available": false,
+  "calibration_window": [
+    "2023-09-25",
+    "2023-10-16"
+  ],
+  "chains": [
+    "AU2312",
+    "AU2402",
+    "AU2404"
+  ],
+  "reason": "No SHFE gold futures/option series available from the QuantX Dataloader, Massive REST, or the Dataloader's Yahoo backstop for ('AU2312', 'AU2402', 'AU2404') over 2023-09-25..2023-10-16. Reports: [futures exchange list -> https://api.massive.com/futures/v1/exchanges: HTTP 403: {\"status\":\"ERROR\",\"request_id\":\"0f4820f9e7224d0b80d124418d573a5e\",\"error\":\"You are not entitled to this data. Please upgrade your plan at https://massive.com/pricing\"}]; [AU2312 -> https://quantx-api.limex.pro/apis/dataloader/fetch-ohlcvs: {\"error\":\"Tool invocation failed\",\"code\":\"INVOCATION_ERROR\",\"details\":{\"reason\":\"RuntimeError\",\"message\":\"fetch_ohlcv failed for sources [massive]. Errors: massive: AU2312: no data available in the selected period from either Massive or Yahoo\"}}]; [AU2312 -> https://api.massive.com/v3/reference/tickers: empty result set]; [AU2402 -> https://quantx-api.limex.pro/apis/dataloader/fetch-ohlcvs: {\"error\":\"Tool invocation failed\",\"code\":\"INVOCATION_ERROR\",\"details\":{\"reason\":\"RuntimeError\",\"message\":\"fetch_ohlcv failed for sources [massive]. Errors: massive: AU2402: no data available in the selected period from either Massive or Yahoo\"}}]; [AU2402 -> https://api.massive.com/v3/reference/tickers: empty result set]; [AU2404 -> https://quantx-api.limex.pro/apis/dataloader/fetch-ohlcvs: {\"error\":\"Tool invocation failed\",\"code\":\"INVOCATION_ERROR\",\"details\":{\"reason\":\"RuntimeError\",\"message\":\"fetch_ohlcv failed for sources [massive]. Errors: massive: AU2404: no data available in the selected period from either Massive or Yahoo\"}}]; [AU2404 -> https://api.massive.com/v3/reference/tickers: empty result set]"
+}

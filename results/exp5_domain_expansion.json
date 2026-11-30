@@ -1,0 +1,70 @@
+{
+  "A": {
+    "rows": [
+      {
+        "x_min": -1.5,
+        "x_max": 1.5,
+        "nx": 700,
+        "spacing": 0.004291845493562232,
+        "price": 3.0467319014224445,
+        "abs_change_from_base": 0.0,
+        "abs_change_from_previous": null,
+        "elapsed_seconds": 102.62923921200036
+      },
+      {
+        "x_min": -1.875,
+        "x_max": 1.875,
+        "nx": 875,
+        "spacing": 0.004290617848970252,
+        "price": 3.046593080287046,
+        "abs_change_from_base": 0.0001388211353985369,
+        "abs_change_from_previous": 0.0001388211353985369,
+        "elapsed_seconds": 39.42564599399975
+      },
+      {
+        "x_min": -2.25,
+        "x_max": 2.25,
+        "nx": 1049,
+        "spacing": 0.004293893129770993,
+        "price": 3.046593330392361,
+        "abs_change_from_base": 0.00013857103008341198,
+        "abs_change_from_previous": 2.501053151249266e-07,
+        "elapsed_seconds": 56.73675200299931
+      }
+    ]
+  },
+  "B": {
+    "rows": [
+      {
+        "x_min": -2.0,
+        "x_max": 2.0,
+        "nx": 700,
+        "spacing": 0.005722460658082976,
+        "price": 3.564628467430329,
+        "abs_change_from_base": 0.0,
+        "abs_change_from_previous": null,
+        "elapsed_seconds": 27.201015163999728
+      },
+      {
+        "x_min": -2.5,
+        "x_max": 2.5,
+        "nx": 875,
+        "spacing": 0.005720823798627002,
+        "price": 3.564412606962152,
+        "abs_change_from_base": 0.00021586046817700932,
+        "abs_change_from_previous": 0.00021586046817700932,
+        "elapsed_seconds": 25.644148749000124
+      },
+      {
+        "x_min": -3.0,
+        "x_max": 3.0,
+        "nx": 1049,
+        "spacing": 0.0057251908396946565,
+        "price": 3.5644121694900504,
+        "abs_change_from_base": 0.00021629794027866467,
+        "abs_change_from_previous": 4.374721016553451e-07,
+        "elapsed_seconds": 41.93633134799984
+      }
+    ]
+  }
+}

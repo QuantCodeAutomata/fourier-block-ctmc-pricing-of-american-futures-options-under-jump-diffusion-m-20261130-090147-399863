@@ -36,6 +36,7 @@ def run() -> dict:
     for scenario_name in ("A", "B"):
         scenario, (v_min, v_max), domains = SCENARIOS[scenario_name]
         rows = []
+        base_price = None
         prev_price = None
         for x_min, x_max, nx in domains:
             spacing = (x_max - x_min) / (nx - 1)
@@ -44,15 +45,25 @@ def run() -> dict:
                 scenario, R, EXP5_T, EXP5_M, EXP5_K, F0, V0, threads=1,
                 winding_tol=WINDING_TOL, winding_max=WINDING_MAX,
             )
-            abs_change = None if prev_price is None else abs(price - prev_price)
+            if base_price is None:
+                base_price = price
+            # Methodology (Sec. 5.5, Table 7): "the absolute change from the
+            # base domain", i.e. cumulative from the first (narrowest) domain,
+            # not from the immediately preceding row.
+            abs_change_from_base = abs(price - base_price)
+            abs_change_from_previous = (
+                None if prev_price is None else abs(price - prev_price)
+            )
             rows.append({
                 "x_min": x_min, "x_max": x_max, "nx": nx, "spacing": spacing,
-                "price": price, "abs_change_from_previous": abs_change,
+                "price": price,
+                "abs_change_from_base": abs_change_from_base,
+                "abs_change_from_previous": abs_change_from_previous,
                 "elapsed_seconds": elapsed,
             })
             print(f"[Scenario {scenario_name}] domain=[{x_min},{x_max}] nx={nx} "
                   f"spacing={spacing:.5f} price={price:.6f} "
-                  f"change={abs_change if abs_change is None else f'{abs_change:.3e}'}")
+                  f"change_from_base={abs_change_from_base:.3e}")
             prev_price = price
         out[scenario_name] = {"rows": rows}
     return out

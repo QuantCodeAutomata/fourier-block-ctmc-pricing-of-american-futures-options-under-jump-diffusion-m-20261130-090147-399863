@@ -70,6 +70,9 @@ EXP2_M_RUN = 1000       # executed exercise count (unchanged: M defines the meth
                          # not a runtime-scalable count)
 EXP2_DISCREPANCY_TOL = 1e-3   # target price-discrepancy threshold, Table 6
 EXP2_NDENS_FACTOR = 2    # PROJ uses N_dens = 2*Nx density coefficients, Sec. 5.1
+EXP2_PER_CALL_TIMEOUT_SECONDS = 120.0  # not specified in the paper; wall-clock guard so a
+                         # single dense endpoint-closed comparator cell (Poly/PROJ on the
+                         # largest grid) cannot stall the whole cost ladder
 
 # ---------------------------------------------------------------------------
 # exp_3: spatial grid refinement self-convergence (Sec. 5.2, Figure 2, p.24-25)
