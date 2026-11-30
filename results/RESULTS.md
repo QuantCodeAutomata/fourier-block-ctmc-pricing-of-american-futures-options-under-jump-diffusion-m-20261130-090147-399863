@@ -206,11 +206,15 @@ served by either data provider available to this replication.
 ## Deviations from the paper
 
 - **exp_2**: the full six-level grid ladder (150x24 .. 980x157) for all four
-  methods did not finish running before this push; the file in `results/`
-  reflects the rows completed by the time of the push. Re-running
-  `python -m exp.exp2 --full` reproduces the complete ladder; a full run on
-  this machine is estimated to need on the order of tens of minutes because
-  Layer split and PROJ scale faster than linearly with grid size.
+  methods completed and is saved in `results/exp2_cost_discrepancy.json`.
+  Poly timed out under the fixed 120-second cold-start cap at 500x80 and
+  above, so its ladder is reported only through 350x60 (the grid on which it
+  already crosses the 1e-3 tolerance, matching the paper's own reported
+  crossing grid). The implemented PROJ comparator does not reach the 1e-3
+  tolerance by the finest tested grid, unlike the paper's reported 700x112
+  crossing; the gap narrows monotonically with grid refinement but a
+  specific cause in the density-projection formula or boundary handling was
+  not isolated (see the exp_2 section above).
 - **exp_4**: executed with the reduced exercise-count ladder
   `M in {500, 1000, 2000}` instead of the paper's
   `M in {500, 1000, 2000, 3000, 5000}`, because Layer split's per-interval
