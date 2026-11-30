@@ -111,6 +111,44 @@ def build_jump_generator_reference(x_nodes: np.ndarray, lam: float, p: float,
     return Q
 
 
+def build_price_diffusion_bands(x_nodes: np.ndarray, v_nodes: np.ndarray, kappa: float,
+                                 theta: float, sigma: float, rho: float, lam: float,
+                                 kappa_J: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Banded (lower, diag, upper) representation of the conditional price
+    diffusion generator Q_X,D^{h,(j)} (eq. 10, endpoint closure eq. 19) at
+    every variance level j, shape (Nv, Nx) each.
+
+    Algebraically identical to stacking the dense Nx x Nx matrices returned
+    by `build_price_diffusion_generator_reference` for every v_j, but built
+    with vectorized moment-matching formulas (no Nx x Nx dense allocation per
+    v-level), so the "Poly" uniformization can apply this tridiagonal part as
+    O(Nx*Nv) shifted-array arithmetic instead of O(Nx^2*Nv) dense/sparse
+    matrix-vector products (same CTMC, faster linear algebra).
+    """
+    nx, nv = len(x_nodes), len(v_nodes)
+    drift = b_drift(v_nodes, kappa, theta, sigma, rho, lam, kappa_J)  # (Nv,)
+    diff2 = a2_diff(v_nodes, rho)  # (Nv,)
+    dm = np.diff(x_nodes)  # (Nx-1,)
+    lower = np.zeros((nv, nx))
+    diag = np.zeros((nv, nx))
+    upper = np.zeros((nv, nx))
+    if nx > 2:
+        d_minus, d_plus = dm[:-1][None, :], dm[1:][None, :]  # (1, Nx-2)
+        mu_plus = np.maximum(drift[:, None], 0.0)
+        mu_minus = np.maximum(-drift[:, None], 0.0)
+        eff_diff2 = np.maximum(diff2[:, None], mu_plus * d_plus + mu_minus * d_minus)
+        q_down = (eff_diff2 - d_plus * drift[:, None]) / (d_minus * (d_minus + d_plus))
+        q_up = (eff_diff2 + d_minus * drift[:, None]) / (d_plus * (d_minus + d_plus))
+        lower[:, 1:nx - 1] = q_down
+        upper[:, 1:nx - 1] = q_up
+        diag[:, 1:nx - 1] = -(q_down + q_up)
+    upper[:, 0] = np.maximum(diff2 / dm[0] ** 2 + drift / dm[0], 0.0)
+    diag[:, 0] = -upper[:, 0]
+    lower[:, nx - 1] = np.maximum(diff2 / dm[-1] ** 2 - drift / dm[-1], 0.0)
+    diag[:, nx - 1] = -lower[:, nx - 1]
+    return lower, diag, upper
+
+
 def build_joint_generator_sparse(x_nodes: np.ndarray, v_nodes: np.ndarray, kappa: float,
                                   theta: float, sigma: float, rho: float, lam: float,
                                   p: float, eta_plus: float, eta_minus: float,
