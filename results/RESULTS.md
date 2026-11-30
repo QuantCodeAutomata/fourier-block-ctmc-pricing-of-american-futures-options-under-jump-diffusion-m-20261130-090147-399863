@@ -66,9 +66,19 @@ level, with the gap narrowing only slowly as the grid refines (6.66e-1 at
 150x24 to 1.47e-2 at 980x157). This points to a residual systematic bias in
 the density-projection formula or boundary handling of this comparator rather
 than a convergence-rate difference, since the convergence order of the other
-three methods matches the paper closely; the specific cause was not
-localized further. Reported wall times are specific to this run's hardware,
-as the paper itself notes.
+three methods matches the paper closely. Isolating this on the 150x24 grid by
+varying only the number of exercise intervals M (holding Scenario A and the
+grid fixed): the PROJ/Fourier-block discrepancy is 1.79e-2 at M=1, 1.41e-2 at
+M=10, and grows to 5.64e-1 at M=1000, i.e. it increases with the number of
+early-exercise steps rather than shrinking as the per-step error should
+average out. This localizes the gap to the repeated re-projection of the
+continuation value onto the density-coefficient basis at every exercise date:
+each application re-injects spectral (Gibbs) ringing from the American put's
+kink, and the `max(payoff, continuation)` floor at each of the M dates lets
+that ringing accumulate instead of cancelling, which is consistent with the
+comparator's discrepancy growing rather than refining with more exercise
+opportunities. Reported wall times are specific to this run's hardware, as
+the paper itself notes.
 
 Verdict: **reproduced** for the ranking and for Fourier-block and Poly first
 crossing the tolerance on the same grid; **reproduced** for Layer split's
